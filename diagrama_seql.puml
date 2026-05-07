@@ -1,0 +1,29 @@
+@startuml
+
+actor Usuario
+
+boundary View
+control AuthController
+control AuthService
+entity UsuarioRepository
+database SQLite
+
+Usuario -> View : informar login
+
+View -> AuthController : login()
+
+AuthController -> AuthService : login(email, senha)
+
+AuthService -> UsuarioRepository : buscar_por_email()
+
+UsuarioRepository -> SQLite : SELECT usuario
+
+SQLite --> UsuarioRepository : dados usuario
+
+UsuarioRepository --> AuthService : usuario
+
+AuthService --> AuthController : resultado login
+
+AuthController --> View : resposta
+
+@enduml

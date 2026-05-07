@@ -1,0 +1,29 @@
+@startuml
+
+actor Espectador
+
+boundary View
+control IngressoController
+control IngressoService
+entity IngressoRepository
+database SQLite
+
+Espectador -> View : comprar ingresso
+
+View -> IngressoController : comprar()
+
+IngressoController -> IngressoService : comprar()
+
+IngressoService -> IngressoRepository : salvar()
+
+IngressoRepository -> SQLite : INSERT ingresso
+
+SQLite --> IngressoRepository : confirmação
+
+IngressoRepository --> IngressoService : sucesso
+
+IngressoService --> IngressoController : sucesso
+
+IngressoController --> View : confirmação
+
+@enduml

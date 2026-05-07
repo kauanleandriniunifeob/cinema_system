@@ -1,0 +1,12 @@
+RF01 - Realizar login no sistema
+RF02 - Cadastrar usuários
+RF03 - Cadastrar filmes
+RF04 - Listar filmes
+RF05 - Cadastrar cinemas
+RF06 - Listar cinemas
+RF07 - Atualizar cinemas
+RF08 - Cadastrar sessões
+RF09 - Comprar ingressos
+RF10 - Registrar público por sessão
+RF11 - Consultar sessões disponíveis
+RF12 - Consultar filmes em cartaz

@@ -1,0 +1,42 @@
+@startuml
+
+class Usuario {
+    id : int
+    nome : string
+    email : string
+    senha : string
+    tipo : string
+}
+
+class Filme {
+    id : int
+    titulo : string
+    duracao : int
+    genero : string
+}
+
+class Cinema {
+    id : int
+    nome : string
+    cidade : string
+    estado : string
+    capacidade : int
+}
+
+class Sessao {
+    id : int
+    horario : string
+    vagas : int
+}
+
+class Ingresso {
+    id : int
+    quantidade : int
+}
+
+Cinema "1" -- "N" Sessao
+Filme "1" -- "N" Sessao
+Usuario "1" -- "N" Ingresso
+Sessao "1" -- "N" Ingresso
+
+@enduml

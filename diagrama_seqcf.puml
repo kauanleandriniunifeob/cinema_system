@@ -1,0 +1,29 @@
+@startuml
+
+actor Administrador
+
+boundary View
+control FilmeController
+control FilmeService
+entity FilmeRepository
+database SQLite
+
+Administrador -> View : informar filme
+
+View -> FilmeController : cadastrar_filme()
+
+FilmeController -> FilmeService : cadastrar_filme()
+
+FilmeService -> FilmeRepository : salvar()
+
+FilmeRepository -> SQLite : INSERT filme
+
+SQLite --> FilmeRepository : confirmação
+
+FilmeRepository --> FilmeService : sucesso
+
+FilmeService --> FilmeController : sucesso
+
+FilmeController --> View : confirmação
+
+@enduml
